@@ -13,6 +13,7 @@ import (
 // 优先级：环境变量 > TOML 文件 > 默认值
 func LoadConfig(workspace string) (*Config, error) {
 	cfg := &Config{
+		BaseURL:   "https://api.anthropic.com",
 		Model:     "claude-sonnet-4-20250514",
 		MaxTokens: 8192,
 	}
@@ -28,6 +29,12 @@ func LoadConfig(workspace string) (*Config, error) {
 	// 环境变量覆盖
 	if v := os.Getenv("ANTHROPIC_API_KEY"); v != "" {
 		cfg.APIKey = v
+	}
+	if v := os.Getenv("ANTHROPIC_AUTH_TOKEN"); v != "" && cfg.APIKey == "" {
+		cfg.APIKey = v
+	}
+	if v := os.Getenv("ANTHROPIC_BASE_URL"); v != "" {
+		cfg.BaseURL = v
 	}
 	if v := os.Getenv("GOBOT_MODEL"); v != "" {
 		cfg.Model = v

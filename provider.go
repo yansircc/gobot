@@ -58,7 +58,8 @@ func CallLLM(cfg *Config, system string, messages []Message, tools []ToolDef) ([
 		return nil, fmt.Errorf("marshal request: %w", err)
 	}
 
-	req, err := http.NewRequest("POST", "https://api.anthropic.com/v1/messages", bytes.NewReader(body))
+	endpoint := cfg.BaseURL + "/v1/messages"
+	req, err := http.NewRequest("POST", endpoint, bytes.NewReader(body))
 	if err != nil {
 		return nil, fmt.Errorf("create request: %w", err)
 	}

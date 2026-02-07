@@ -26,7 +26,8 @@ type ContentBlock struct {
 	IsError   bool   `json:"is_error,omitempty"`
 
 	// thinking
-	Thinking string `json:"thinking,omitempty"`
+	Thinking  string `json:"thinking,omitempty"`
+	Signature string `json:"signature,omitempty"`
 }
 
 // ToolDef — 发送给 Anthropic API 的工具定义
@@ -53,6 +54,7 @@ type Channel interface {
 // Config — 应用配置
 type Config struct {
 	APIKey    string `toml:"api_key"`
+	BaseURL   string `toml:"base_url"`
 	Model     string `toml:"model"`
 	MaxTokens int    `toml:"max_tokens"`
 	Workspace string `toml:"workspace"` // workspace 根目录
