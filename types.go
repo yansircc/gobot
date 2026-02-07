@@ -58,4 +58,11 @@ type Config struct {
 	Model     string `toml:"model"`
 	MaxTokens int    `toml:"max_tokens"`
 	Workspace string `toml:"workspace"` // workspace 根目录
+
+	Telegram TelegramConfig `toml:"telegram"`
+}
+
+// TelegramConfig — Telegram Bot 配置
+type TelegramConfig struct {
+	Token string `toml:"token"` // Bot API Token
 }

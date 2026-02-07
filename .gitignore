@@ -1,6 +1,3 @@
-# wf - Workflow Task Runner
-.wf/*
-!.wf/tasks/
-!.wf/config.jsonc
-!.wf/lib/
-.wf/lib/node_modules/
+# gobot
+data/
+gobot

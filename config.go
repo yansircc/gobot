@@ -47,6 +47,11 @@ func LoadConfig(workspace string) (*Config, error) {
 		cfg.MaxTokens = n
 	}
 
+	// Telegram 环境变量覆盖
+	if v := os.Getenv("TELEGRAM_BOT_TOKEN"); v != "" {
+		cfg.Telegram.Token = v
+	}
+
 	cfg.Workspace = workspace
 
 	if cfg.APIKey == "" {
